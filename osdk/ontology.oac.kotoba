@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-uchiwake
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.uchiwakebomgraph.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-uchiwake")
+  (:iri-base "https://itonami.cloud/ns/uchiwake-bom-graph#")
+
+  (class :uchiwake-bom-graph/TradeItem
+    (:extends [:kotoba/Resource])
+    (:implements [:uchiwake-bom-graph/DomainGovernedArtifact])
+    (:primary-key :uchiwake-bom-graph/entityId)
+    (:required [:uchiwake-bom-graph/entityId :uchiwake-bom-graph/gtin :uchiwake-bom-graph/productName :uchiwake-bom-graph/brandOwnerSubsidiaryDid :uchiwake-bom-graph/isResilient :uchiwake-bom-graph/lastResilienceReportAt])
+    (:invariant "Every TradeItem must carry exactly one valid GS1 GTIN (GTIN-12 or GTIN-14) as its primary identity key.")
+    (:meaning "Unique identifier layer"))
+
+  (class :uchiwake-bom-graph/BomComponent
+    (:extends [:kotoba/Resource])
+    (:implements [:uchiwake-bom-graph/DomainGovernedArtifact])
+    (:primary-key :uchiwake-bom-graph/entityId)
+    (:required [:uchiwake-bom-graph/entityId :uchiwake-bom-graph/componentName :uchiwake-bom-graph/componentLevel :uchiwake-bom-graph/quantityPerUnit :uchiwake-bom-graph/supplierOrgDid :uchiwake-bom-graph/isSubstitutable])
+    (:invariant "A TradeItem decomposes into BomComponents in a directed acyclic graph; no component may reference itself or create a cycle.")
+    (:meaning "Structural decomposition"))
+
+  (class :uchiwake-bom-graph/ProcessStep
+    (:extends [:kotoba/Resource])
+    (:implements [:uchiwake-bom-graph/DomainGovernedArtifact])
+    (:primary-key :uchiwake-bom-graph/entityId)
+    (:required [:uchiwake-bom-graph/entityId :uchiwake-bom-graph/stepName :uchiwake-bom-graph/stepSequence :uchiwake-bom-graph/facilityOrgDid :uchiwake-bom-graph/isAutomated :uchiwake-bom-graph/lastExecutedAt])
+    (:invariant "OwnershipEdge chains must terminate at an entity flagged isUltimateParent=true; no orphaned chains are permitted.")
+    (:meaning "Corporate-power transparency"))
+
+  (class :uchiwake-bom-graph/LogisticsLeg
+    (:extends [:kotoba/Resource])
+    (:implements [:uchiwake-bom-graph/DomainGovernedArtifact])
+    (:primary-key :uchiwake-bom-graph/entityId)
+    (:required [:uchiwake-bom-graph/entityId :uchiwake-bom-graph/originOrgDid :uchiwake-bom-graph/destinationOrgDid :uchiwake-bom-graph/transportMode :uchiwake-bom-graph/transitDays :uchiwake-bom-graph/lastShippedAt])
+    (:invariant "A ResilienceReport may only be published when all linked BomComponents, ProcessSteps, and LogisticsLegs have been crosschecked and scored.")
+    (:meaning "Risk scoring"))
+
+  (class :uchiwake-bom-graph/OwnershipEdge
+    (:extends [:kotoba/Resource])
+    (:implements [:uchiwake-bom-graph/DomainGovernedArtifact])
+    (:primary-key :uchiwake-bom-graph/entityId)
+    (:required [:uchiwake-bom-graph/entityId :uchiwake-bom-graph/subsidiaryOrgDid :uchiwake-bom-graph/parentOrgDid :uchiwake-bom-graph/ownershipPercent :uchiwake-bom-graph/isUltimateParent :uchiwake-bom-graph/registeredAt])
+    (:invariant "All TradeItems exist one level below kabuto company-to-company supply edges; no TradeItem may directly reference another TradeItem as a kabu")
+    (:meaning "Hierarchical positioning"))
+
+  (class :uchiwake-bom-graph/ResilienceReport
+    (:extends [:kotoba/Resource])
+    (:implements [:uchiwake-bom-graph/DomainGovernedArtifact])
+    (:primary-key :uchiwake-bom-graph/entityId)
+    (:required [:uchiwake-bom-graph/entityId :uchiwake-bom-graph/reportTitle :uchiwake-bom-graph/riskScore :uchiwake-bom-graph/transparencyScore :uchiwake-bom-graph/publishedAt :uchiwake-bom-graph/isPublished])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A published resilience report assessing supply-chain risk and corporate-power transparency for a trade item."))
+
+  (relation :uchiwake-bom-graph/hasBomComponent
+    (:from :uchiwake-bom-graph/TradeItem)
+    (:to :uchiwake-bom-graph/BomComponent)
+    (:foreign-key :uchiwake-bom-graph/entityId))
+
+  (relation :uchiwake-bom-graph/hasProcessStep
+    (:from :uchiwake-bom-graph/TradeItem)
+    (:to :uchiwake-bom-graph/ProcessStep)
+    (:foreign-key :uchiwake-bom-graph/entityId))
+
+  (relation :uchiwake-bom-graph/hasLogisticsLeg
+    (:from :uchiwake-bom-graph/TradeItem)
+    (:to :uchiwake-bom-graph/LogisticsLeg)
+    (:foreign-key :uchiwake-bom-graph/entityId))
+
+  (relation :uchiwake-bom-graph/ownedBy
+    (:from :uchiwake-bom-graph/TradeItem)
+    (:to :uchiwake-bom-graph/OwnershipEdge)
+    (:foreign-key :uchiwake-bom-graph/entityId))
+
+  (relation :uchiwake-bom-graph/assessedBy
+    (:from :uchiwake-bom-graph/TradeItem)
+    (:to :uchiwake-bom-graph/ResilienceReport)
+    (:foreign-key :uchiwake-bom-graph/entityId))
+
+  (action :uchiwake-bom-graph/register-product
+    (:target :uchiwake-bom-graph/TradeItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new trade item into the GTIN knowledge graph, validating the GTIN format and linking it to its brand-owning subsidiary."))
+
+  (action :uchiwake-bom-graph/register-bom-edge
+    (:target :uchiwake-bom-graph/BomComponent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a bill-of-materials edge connecting a trade item to a component or raw material, specifying quantity and substitutability."))
+
+  (action :uchiwake-bom-graph/register-ownership
+    (:target :uchiwake-bom-graph/OwnershipEdge)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a GLEIF Level-2 ownership edge linking a subsidiary to its parent organization with ownership percentage."))
+
+  (action :uchiwake-bom-graph/publish-resilience-report
+    (:target :uchiwake-bom-graph/ResilienceReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a resilience report for a trade item, computing risk and transparency scores from BOM, logistics, and ownership data."))
+
+  (action :uchiwake-bom-graph/crosscheck-supply-chain
+    (:target :uchiwake-bom-graph/TradeItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs a crosscheck validation across a trade item's BOM components, process steps, and logistics legs to detect inconsistencies or gaps."))
+
+)
