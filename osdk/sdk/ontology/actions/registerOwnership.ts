@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerOwnership {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,17 +41,23 @@ export namespace registerOwnership {
       nullable: false;
       type: 'string';
     };
+    gleifLevel: {
+      displayName: 'GleifLevel';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isUltimateParent: {
-      displayName: 'IsUltimateParent';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     ownershipPercent: {
       displayName: 'OwnershipPercent';
@@ -53,8 +65,8 @@ export namespace registerOwnership {
       nullable: false;
       type: 'double';
     };
-    parentOrgDid: {
-      displayName: 'ParentOrgDid';
+    parentName: {
+      displayName: 'ParentName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,8 +77,14 @@ export namespace registerOwnership {
       nullable: true;
       type: 'timestamp';
     };
-    subsidiaryOrgDid: {
-      displayName: 'SubsidiaryOrgDid';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    subsidiaryName: {
+      displayName: 'SubsidiaryName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,9 +104,11 @@ export namespace registerOwnership {
   };
 
   /**
-   * Registers a GLEIF Level-2 ownership edge linking a subsidiary to its parent organization with ownership percentage.
+   * Registers a GLEIF Level-2 ownership edge connecting a subsidiary to its ultimate parent entity.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,17 +117,21 @@ export namespace registerOwnership {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly gleifLevel?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isUltimateParent?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly ownershipPercent: ActionParam.PrimitiveType<'double'>;
 
-    readonly parentOrgDid: ActionParam.PrimitiveType<'string'>;
+    readonly parentName: ActionParam.PrimitiveType<'string'>;
 
     readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly subsidiaryOrgDid: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly subsidiaryName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerOwnership {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a GLEIF Level-2 ownership edge linking a subsidiary to its parent organization with ownership percentage.
+     * Registers a GLEIF Level-2 ownership edge connecting a subsidiary to its ultimate parent entity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerOwnership.Params,
@@ -132,30 +156,33 @@ export namespace registerOwnership {
 }
 
 /**
- * Registers a GLEIF Level-2 ownership edge linking a subsidiary to its parent organization with ownership percentage.
+ * Registers a GLEIF Level-2 ownership edge connecting a subsidiary to its ultimate parent entity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"integer">} [gleifLevel]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isUltimateParent]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} ownershipPercent
- * @param {ActionParam.PrimitiveType<"string">} parentOrgDid
+ * @param {ActionParam.PrimitiveType<"string">} parentName
  * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
- * @param {ActionParam.PrimitiveType<"string">} subsidiaryOrgDid
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} subsidiaryName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerOwnership extends ActionDefinition<registerOwnership.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerOwnership';
-    description: 'Registers a GLEIF Level-2 ownership edge linking a subsidiary to its parent organization with ownership percentage.';
-    displayName: 'Register Ownership Edge';
+    description: 'Registers a GLEIF Level-2 ownership edge connecting a subsidiary to its ultimate parent entity.';
+    displayName: 'Register Ownership';
     modifiedEntities: {
       OwnershipEdge: {
         created: true;

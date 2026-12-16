@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace crosscheckSupplyChain {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    brandOwnerSubsidiaryDid: {
-      displayName: 'BrandOwnerSubsidiaryDid';
+    brandOwner: {
+      displayName: 'BrandOwner';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,22 +59,34 @@ export namespace crosscheckSupplyChain {
       nullable: false;
       type: 'string';
     };
-    isResilient: {
-      displayName: 'IsResilient';
+    isDiscontinued: {
+      displayName: 'IsDiscontinued';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastResilienceReportAt: {
-      displayName: 'LastResilienceReportAt';
+    lastVerifiedAt: {
+      displayName: 'LastVerifiedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     productName: {
       displayName: 'ProductName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +104,12 @@ export namespace crosscheckSupplyChain {
   };
 
   /**
-   * Runs a crosscheck validation across a trade item's BOM components, process steps, and logistics legs to detect inconsistencies or gaps.
+   * Runs a cross-check validation across BOM components, process steps, and logistics legs for a trade item.
    */
   export interface Params {
-    readonly brandOwnerSubsidiaryDid: ActionParam.PrimitiveType<'string'>;
+    readonly brandOwner: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +123,15 @@ export namespace crosscheckSupplyChain {
 
     readonly gtin: ActionParam.PrimitiveType<'string'>;
 
-    readonly isResilient?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDiscontinued?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastResilienceReportAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastVerifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly productName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace crosscheckSupplyChain {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs a crosscheck validation across a trade item's BOM components, process steps, and logistics legs to detect inconsistencies or gaps.
+     * Runs a cross-check validation across BOM components, process steps, and logistics legs for a trade item.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: crosscheckSupplyChain.Params,
@@ -132,29 +156,32 @@ export namespace crosscheckSupplyChain {
 }
 
 /**
- * Runs a crosscheck validation across a trade item's BOM components, process steps, and logistics legs to detect inconsistencies or gaps.
+ * Runs a cross-check validation across BOM components, process steps, and logistics legs for a trade item.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} brandOwnerSubsidiaryDid
+ * @param {ActionParam.PrimitiveType<"string">} brandOwner
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} gtin
- * @param {ActionParam.PrimitiveType<"boolean">} [isResilient]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastResilienceReportAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDiscontinued]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastVerifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} productName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface crosscheckSupplyChain extends ActionDefinition<crosscheckSupplyChain.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'crosscheckSupplyChain';
-    description: "Runs a crosscheck validation across a trade item's BOM components, process steps, and logistics legs to detect inconsistencies or gaps.";
+    description: 'Runs a cross-check validation across BOM components, process steps, and logistics legs for a trade item.';
     displayName: 'Crosscheck Supply Chain';
     modifiedEntities: {
       TradeItem: {

@@ -17,24 +17,32 @@ import type {
 
 export namespace ResilienceReport {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPublished'
+    | 'ontologyVerificationState'
     | 'publishedAt'
     | 'reportTitle'
+    | 'repositoryAnchorId'
     | 'riskScore'
-    | 'transparencyScore'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly resilienceReports: $SingleLinkAccessor<TradeItem>;
+    readonly assessedTradeItem: $SingleLinkAccessor<TradeItem>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,6 +82,12 @@ export namespace ResilienceReport {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
@@ -86,15 +100,15 @@ export namespace ResilienceReport {
     /**
      *   property status: active
      *
-     *   display name: 'RiskScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransparencyScore'
+     *   display name: 'RiskScore'
      */
-    readonly transparencyScore: $PropType['double'] | undefined;
+    readonly riskScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ResilienceReport extends $ObjectTypeDefinition {
     strictProps: ResilienceReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ResilienceReport';
-    description: 'A published resilience report assessing supply-chain risk and corporate-power transparency for a trade item.';
+    description: 'A published resilience report assessing supply-chain continuity and risk posture for a trade item.';
     displayName: 'Resilience Report';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface ResilienceReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      resilienceReports: $ObjectMetadata.Link<TradeItem, false>;
+      assessedTradeItem: $ObjectMetadata.Link<TradeItem, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,6 +217,12 @@ export interface ResilienceReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -209,15 +235,15 @@ export interface ResilienceReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RiskScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransparencyScore'
+       *   display name: 'RiskScore'
        */
-      transparencyScore: $PropertyDef<'double', 'nullable', 'single'>;
+      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

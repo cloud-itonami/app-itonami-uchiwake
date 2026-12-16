@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerProduct {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    brandOwnerSubsidiaryDid: {
-      displayName: 'BrandOwnerSubsidiaryDid';
+    brandOwner: {
+      displayName: 'BrandOwner';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,22 +59,34 @@ export namespace registerProduct {
       nullable: false;
       type: 'string';
     };
-    isResilient: {
-      displayName: 'IsResilient';
+    isDiscontinued: {
+      displayName: 'IsDiscontinued';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastResilienceReportAt: {
-      displayName: 'LastResilienceReportAt';
+    lastVerifiedAt: {
+      displayName: 'LastVerifiedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     productName: {
       displayName: 'ProductName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +104,12 @@ export namespace registerProduct {
   };
 
   /**
-   * Registers a new trade item into the GTIN knowledge graph, validating the GTIN format and linking it to its brand-owning subsidiary.
+   * Registers a new trade item into the GTIN knowledge graph with validated GS1 GTIN and brand metadata.
    */
   export interface Params {
-    readonly brandOwnerSubsidiaryDid: ActionParam.PrimitiveType<'string'>;
+    readonly brandOwner: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +123,15 @@ export namespace registerProduct {
 
     readonly gtin: ActionParam.PrimitiveType<'string'>;
 
-    readonly isResilient?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDiscontinued?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastResilienceReportAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastVerifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly productName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerProduct {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new trade item into the GTIN knowledge graph, validating the GTIN format and linking it to its brand-owning subsidiary.
+     * Registers a new trade item into the GTIN knowledge graph with validated GS1 GTIN and brand metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerProduct.Params,
@@ -132,29 +156,32 @@ export namespace registerProduct {
 }
 
 /**
- * Registers a new trade item into the GTIN knowledge graph, validating the GTIN format and linking it to its brand-owning subsidiary.
+ * Registers a new trade item into the GTIN knowledge graph with validated GS1 GTIN and brand metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} brandOwnerSubsidiaryDid
+ * @param {ActionParam.PrimitiveType<"string">} brandOwner
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} gtin
- * @param {ActionParam.PrimitiveType<"boolean">} [isResilient]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastResilienceReportAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDiscontinued]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastVerifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} productName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerProduct extends ActionDefinition<registerProduct.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerProduct';
-    description: 'Registers a new trade item into the GTIN knowledge graph, validating the GTIN format and linking it to its brand-owning subsidiary.';
+    description: 'Registers a new trade item into the GTIN knowledge graph with validated GS1 GTIN and brand metadata.';
     displayName: 'Register Product';
     modifiedEntities: {
       TradeItem: {

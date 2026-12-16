@@ -17,24 +17,33 @@ import type {
 
 export namespace OwnershipEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'gleifLevel'
     | 'governanceStatus'
-    | 'isUltimateParent'
+    | 'ontologyVerificationState'
     | 'ownershipPercent'
-    | 'parentOrgDid'
+    | 'parentName'
     | 'registeredAt'
-    | 'subsidiaryOrgDid'
+    | 'repositoryAnchorId'
+    | 'subsidiaryName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ownershipEdges: $SingleLinkAccessor<TradeItem>;
+    readonly relatedTradeItems: $SingleLinkAccessor<TradeItem>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,15 +71,21 @@ export namespace OwnershipEdge {
     /**
      *   property status: active
      *
+     *   display name: 'GleifLevel'
+     */
+    readonly gleifLevel: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsUltimateParent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isUltimateParent: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +95,9 @@ export namespace OwnershipEdge {
     /**
      *   property status: active
      *
-     *   display name: 'ParentOrgDid'
+     *   display name: 'ParentName'
      */
-    readonly parentOrgDid: $PropType['string'] | undefined;
+    readonly parentName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +107,15 @@ export namespace OwnershipEdge {
     /**
      *   property status: active
      *
-     *   display name: 'SubsidiaryOrgDid'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly subsidiaryOrgDid: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubsidiaryName'
+     */
+    readonly subsidiaryName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +158,8 @@ export interface OwnershipEdge extends $ObjectTypeDefinition {
     strictProps: OwnershipEdge.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OwnershipEdge';
-    description: 'A GLEIF Level-2 ownership edge rolling a brand-owning subsidiary up to its ultimate parent company.';
-    displayName: 'Ownership Edge (Subsidiary Relationship)';
+    description: 'A GLEIF Level-2 ownership relationship edge rolling a brand-owning subsidiary to its ultimate parent.';
+    displayName: 'Ownership Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +167,24 @@ export interface OwnershipEdge extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ownershipEdges: $ObjectMetadata.Link<TradeItem, false>;
+      relatedTradeItems: $ObjectMetadata.Link<TradeItem, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +212,21 @@ export interface OwnershipEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GleifLevel'
+       */
+      gleifLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsUltimateParent'
+       *   display name: 'OntologyVerificationState'
        */
-      isUltimateParent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +236,9 @@ export interface OwnershipEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ParentOrgDid'
+       *   display name: 'ParentName'
        */
-      parentOrgDid: $PropertyDef<'string', 'nullable', 'single'>;
+      parentName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +248,15 @@ export interface OwnershipEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SubsidiaryOrgDid'
+       *   display name: 'RepositoryAnchorId'
        */
-      subsidiaryOrgDid: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubsidiaryName'
+       */
+      subsidiaryName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

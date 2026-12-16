@@ -17,24 +17,33 @@ import type {
 
 export namespace ProcessStep {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'facilityOrgDid'
+    | 'facilityLocation'
     | 'governanceStatus'
     | 'isAutomated'
-    | 'lastExecutedAt'
+    | 'lastAuditAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'stepName'
-    | 'stepSequence'
+    | 'throughputRate'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly processSteps: $SingleLinkAccessor<TradeItem>;
+    readonly relatedTradeItems: $SingleLinkAccessor<TradeItem>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +71,9 @@ export namespace ProcessStep {
     /**
      *   property status: active
      *
-     *   display name: 'FacilityOrgDid'
+     *   display name: 'FacilityLocation'
      */
-    readonly facilityOrgDid: $PropType['string'] | undefined;
+    readonly facilityLocation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +89,21 @@ export namespace ProcessStep {
     /**
      *   property status: active
      *
-     *   display name: 'LastExecutedAt'
+     *   display name: 'LastAuditAt'
      */
-    readonly lastExecutedAt: $PropType['timestamp'] | undefined;
+    readonly lastAuditAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +113,9 @@ export namespace ProcessStep {
     /**
      *   property status: active
      *
-     *   display name: 'StepSequence'
+     *   display name: 'ThroughputRate'
      */
-    readonly stepSequence: $PropType['integer'] | undefined;
+    readonly throughputRate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ProcessStep extends $ObjectTypeDefinition {
     strictProps: ProcessStep.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProcessStep';
-    description: 'A manufacturing or processing step that transforms raw materials into parts or finished trade items.';
+    description: 'A manufacturing or assembly process step that transforms raw materials into trade items.';
     displayName: 'Process Step';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface ProcessStep extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processSteps: $ObjectMetadata.Link<TradeItem, false>;
+      relatedTradeItems: $ObjectMetadata.Link<TradeItem, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +212,9 @@ export interface ProcessStep extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FacilityOrgDid'
+       *   display name: 'FacilityLocation'
        */
-      facilityOrgDid: $PropertyDef<'string', 'nullable', 'single'>;
+      facilityLocation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +230,21 @@ export interface ProcessStep extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastExecutedAt'
+       *   display name: 'LastAuditAt'
        */
-      lastExecutedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastAuditAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +254,9 @@ export interface ProcessStep extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StepSequence'
+       *   display name: 'ThroughputRate'
        */
-      stepSequence: $PropertyDef<'integer', 'nullable', 'single'>;
+      throughputRate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

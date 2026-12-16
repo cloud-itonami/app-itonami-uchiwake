@@ -17,24 +17,39 @@ import type {
 
 export namespace LogisticsLeg {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'carrierName'
     | 'createdAt'
-    | 'destinationOrgDid'
+    | 'destinationFacility'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastShippedAt'
-    | 'originOrgDid'
+    | 'isRefrigerated'
+    | 'ontologyVerificationState'
+    | 'originFacility'
+    | 'repositoryAnchorId'
     | 'transitDays'
-    | 'transportMode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly logisticsLegs: $SingleLinkAccessor<TradeItem>;
+    readonly relatedTradeItems: $SingleLinkAccessor<TradeItem>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CarrierName'
+     */
+    readonly carrierName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +59,9 @@ export namespace LogisticsLeg {
     /**
      *   property status: active
      *
-     *   display name: 'DestinationOrgDid'
+     *   display name: 'DestinationFacility'
      */
-    readonly destinationOrgDid: $PropType['string'] | undefined;
+    readonly destinationFacility: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +89,33 @@ export namespace LogisticsLeg {
     /**
      *   property status: active
      *
-     *   display name: 'LastShippedAt'
+     *   display name: 'IsRefrigerated'
      */
-    readonly lastShippedAt: $PropType['timestamp'] | undefined;
+    readonly isRefrigerated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginOrgDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originOrgDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OriginFacility'
+     */
+    readonly originFacility: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'TransitDays'
      */
     readonly transitDays: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TransportMode'
-     */
-    readonly transportMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface LogisticsLeg extends $ObjectTypeDefinition {
     strictProps: LogisticsLeg.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LogisticsLeg';
-    description: 'A logistics leg that moves a trade item or component between supply-chain nodes.';
+    description: 'A logistics leg that moves a trade item or component between facilities or warehouses.';
     displayName: 'Logistics Leg';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface LogisticsLeg extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      logisticsLegs: $ObjectMetadata.Link<TradeItem, false>;
+      relatedTradeItems: $ObjectMetadata.Link<TradeItem, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CarrierName'
+       */
+      carrierName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,9 +200,9 @@ export interface LogisticsLeg extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DestinationOrgDid'
+       *   display name: 'DestinationFacility'
        */
-      destinationOrgDid: $PropertyDef<'string', 'nullable', 'single'>;
+      destinationFacility: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +230,33 @@ export interface LogisticsLeg extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastShippedAt'
+       *   display name: 'IsRefrigerated'
        */
-      lastShippedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isRefrigerated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginOrgDid'
+       *   display name: 'OntologyVerificationState'
        */
-      originOrgDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OriginFacility'
+       */
+      originFacility: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'TransitDays'
        */
       transitDays: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TransportMode'
-       */
-      transportMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
