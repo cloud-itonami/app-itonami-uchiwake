@@ -12,7 +12,9 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   BomComponent,
+  RepositoryAnchor,
   LogisticsLeg,
+  SekaiShushuDomain,
   OwnershipEdge,
   ProcessStep,
   ResilienceReport,

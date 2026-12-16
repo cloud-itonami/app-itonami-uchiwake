@@ -17,30 +17,33 @@ import type {
 
 export namespace BomComponent {
   export type PropertyKeys =
-    | 'componentLevel'
+    | 'canonicalTargetId'
     | 'componentName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSubstitutable'
-    | 'quantityPerUnit'
-    | 'supplierOrgDid'
+    | 'isCritical'
+    | 'ontologyVerificationState'
+    | 'quantity'
+    | 'repositoryAnchorId'
+    | 'sourceCountry'
+    | 'unitOfMeasure'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly bomComponents: $SingleLinkAccessor<TradeItem>;
+    readonly parentTradeItem: $SingleLinkAccessor<TradeItem>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComponentLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly componentLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +83,39 @@ export namespace BomComponent {
     /**
      *   property status: active
      *
-     *   display name: 'IsSubstitutable'
+     *   display name: 'IsCritical'
      */
-    readonly isSubstitutable: $PropType['boolean'] | undefined;
+    readonly isCritical: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityPerUnit'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly quantityPerUnit: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplierOrgDid'
+     *   display name: 'Quantity'
      */
-    readonly supplierOrgDid: $PropType['string'] | undefined;
+    readonly quantity: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceCountry'
+     */
+    readonly sourceCountry: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UnitOfMeasure'
+     */
+    readonly unitOfMeasure: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +158,8 @@ export interface BomComponent extends $ObjectTypeDefinition {
     strictProps: BomComponent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BomComponent';
-    description: 'A component in the bill of materials, representing either a sub-part or a raw material input for a trade item.';
-    displayName: 'BOM Component (Part or Raw Material)';
+    description: 'A bill-of-materials component decomposed from a trade item (product → part → raw material).';
+    displayName: 'BOM Component';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +167,13 @@ export interface BomComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bomComponents: $ObjectMetadata.Link<TradeItem, false>;
+      parentTradeItem: $ObjectMetadata.Link<TradeItem, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,9 @@ export interface BomComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComponentLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      componentLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +224,39 @@ export interface BomComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSubstitutable'
+       *   display name: 'IsCritical'
        */
-      isSubstitutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCritical: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityPerUnit'
+       *   display name: 'OntologyVerificationState'
        */
-      quantityPerUnit: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplierOrgDid'
+       *   display name: 'Quantity'
        */
-      supplierOrgDid: $PropertyDef<'string', 'nullable', 'single'>;
+      quantity: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceCountry'
+       */
+      sourceCountry: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UnitOfMeasure'
+       */
+      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerBomEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    componentLevel: {
-      displayName: 'ComponentLevel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     componentName: {
@@ -53,22 +53,40 @@ export namespace registerBomEdge {
       nullable: false;
       type: 'string';
     };
-    isSubstitutable: {
-      displayName: 'IsSubstitutable';
+    isCritical: {
+      displayName: 'IsCritical';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    quantityPerUnit: {
-      displayName: 'QuantityPerUnit';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    quantity: {
+      displayName: 'Quantity';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    supplierOrgDid: {
-      displayName: 'SupplierOrgDid';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    sourceCountry: {
+      displayName: 'SourceCountry';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    unitOfMeasure: {
+      displayName: 'UnitOfMeasure';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +104,10 @@ export namespace registerBomEdge {
   };
 
   /**
-   * Registers a bill-of-materials edge connecting a trade item to a component or raw material, specifying quantity and substitutability.
+   * Creates a bill-of-materials edge linking a component to its parent trade item with quantity and origin metadata.
    */
   export interface Params {
-    readonly componentLevel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly componentName: ActionParam.PrimitiveType<'string'>;
 
@@ -103,11 +121,17 @@ export namespace registerBomEdge {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSubstitutable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isCritical?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly quantityPerUnit: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly supplierOrgDid?: ActionParam.PrimitiveType<'string'> | null;
+    readonly quantity: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceCountry?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly unitOfMeasure: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerBomEdge {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a bill-of-materials edge connecting a trade item to a component or raw material, specifying quantity and substitutability.
+     * Creates a bill-of-materials edge linking a component to its parent trade item with quantity and origin metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerBomEdge.Params,
@@ -132,29 +156,32 @@ export namespace registerBomEdge {
 }
 
 /**
- * Registers a bill-of-materials edge connecting a trade item to a component or raw material, specifying quantity and substitutability.
+ * Creates a bill-of-materials edge linking a component to its parent trade item with quantity and origin metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} componentLevel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} componentName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSubstitutable]
- * @param {ActionParam.PrimitiveType<"double">} quantityPerUnit
- * @param {ActionParam.PrimitiveType<"string">} [supplierOrgDid]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCritical]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} quantity
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sourceCountry]
+ * @param {ActionParam.PrimitiveType<"string">} unitOfMeasure
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerBomEdge extends ActionDefinition<registerBomEdge.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerBomEdge';
-    description: 'Registers a bill-of-materials edge connecting a trade item to a component or raw material, specifying quantity and substitutability.';
+    description: 'Creates a bill-of-materials edge linking a component to its parent trade item with quantity and origin metadata.';
     displayName: 'Register BOM Edge';
     modifiedEntities: {
       BomComponent: {

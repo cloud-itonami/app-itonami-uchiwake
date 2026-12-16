@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,60 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-uchiwake under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objTradeItem = defineObject({
   apiName: "TradeItem",
-  displayName: "Trade Item (GTIN)",
-  pluralDisplayName: "Trade Item (GTIN)s",
-  description: "A trade item keyed on its GS1 GTIN, representing the product-level entity beneath kabuto's company-to-company supply edges.",
+  displayName: "Trade Item",
+  pluralDisplayName: "Trade Items",
+  description: "A GS1-identified trade item (GTIN-keyed) representing a sellable product unit in the supply chain.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,13 +136,16 @@ export const objTradeItem = defineObject({
     entityId: str(),
     gtin: str(),
     productName: str(),
-    brandOwnerSubsidiaryDid: str(),
-    isResilient: bool(),
-    lastResilienceReportAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    brandOwner: str(),
+    isDiscontinued: bool(),
+    lastVerifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -106,23 +153,26 @@ export const objTradeItem = defineObject({
 
 export const objBomComponent = defineObject({
   apiName: "BomComponent",
-  displayName: "BOM Component (Part or Raw Material)",
-  pluralDisplayName: "BOM Component (Part or Raw Material)s",
-  description: "A component in the bill of materials, representing either a sub-part or a raw material input for a trade item.",
+  displayName: "BOM Component",
+  pluralDisplayName: "BOM Components",
+  description: "A bill-of-materials component decomposed from a trade item (product → part → raw material).",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     componentName: str(),
-    componentLevel: str(),
-    quantityPerUnit: dbl(),
-    supplierOrgDid: str(),
-    isSubstitutable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    quantity: dbl(),
+    unitOfMeasure: str(),
+    sourceCountry: str(),
+    isCritical: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +182,24 @@ export const objProcessStep = defineObject({
   apiName: "ProcessStep",
   displayName: "Process Step",
   pluralDisplayName: "Process Steps",
-  description: "A manufacturing or processing step that transforms raw materials into parts or finished trade items.",
+  description: "A manufacturing or assembly process step that transforms raw materials into trade items.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     stepName: str(),
-    stepSequence: int(),
-    facilityOrgDid: str(),
+    facilityLocation: str(),
+    throughputRate: dbl(),
     isAutomated: bool(),
-    lastExecutedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastAuditAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,21 +209,24 @@ export const objLogisticsLeg = defineObject({
   apiName: "LogisticsLeg",
   displayName: "Logistics Leg",
   pluralDisplayName: "Logistics Legs",
-  description: "A logistics leg that moves a trade item or component between supply-chain nodes.",
+  description: "A logistics leg that moves a trade item or component between facilities or warehouses.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    originOrgDid: str(),
-    destinationOrgDid: str(),
-    transportMode: str(),
+    originFacility: str(),
+    destinationFacility: str(),
     transitDays: int(),
-    lastShippedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    carrierName: str(),
+    isRefrigerated: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,23 +234,26 @@ export const objLogisticsLeg = defineObject({
 
 export const objOwnershipEdge = defineObject({
   apiName: "OwnershipEdge",
-  displayName: "Ownership Edge (Subsidiary Relationship)",
-  pluralDisplayName: "Ownership Edge (Subsidiary Relationship)s",
-  description: "A GLEIF Level-2 ownership edge rolling a brand-owning subsidiary up to its ultimate parent company.",
+  displayName: "Ownership Edge",
+  pluralDisplayName: "Ownership Edges",
+  description: "A GLEIF Level-2 ownership relationship edge rolling a brand-owning subsidiary to its ultimate parent.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    subsidiaryOrgDid: str(),
-    parentOrgDid: str(),
+    subsidiaryName: str(),
+    parentName: str(),
     ownershipPercent: dbl(),
-    isUltimateParent: bool(),
+    gleifLevel: int(),
     registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,7 +263,7 @@ export const objResilienceReport = defineObject({
   apiName: "ResilienceReport",
   displayName: "Resilience Report",
   pluralDisplayName: "Resilience Reports",
-  description: "A published resilience report assessing supply-chain risk and corporate-power transparency for a trade item.",
+  description: "A published resilience report assessing supply-chain continuity and risk posture for a trade item.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -212,13 +271,15 @@ export const objResilienceReport = defineObject({
     entityId: str(),
     reportTitle: str(),
     riskScore: dbl(),
-    transparencyScore: dbl(),
-    publishedAt: ts(),
     isPublished: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    publishedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -229,37 +290,28 @@ export const linkHasBomComponent = defineLink({
   one: {
     object: objTradeItem,
     metadata: {
-      apiName: "tradeItem",
-      displayName: "tradeItem",
-      pluralDisplayName: "tradeItem",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objBomComponent,
-    metadata: {
       apiName: "bomComponents",
       displayName: "bomComponents",
       pluralDisplayName: "bomComponents",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkHasProcessStep = defineLink({
-  apiName: "hasProcessStep",
-  one: {
-    object: objTradeItem,
+  toMany: {
+    object: objBomComponent,
     metadata: {
-      apiName: "tradeItemViaHasProcessStep",
-      displayName: "tradeItemViaHasProcessStep",
-      pluralDisplayName: "tradeItemViaHasProcessStep",
+      apiName: "parentTradeItem",
+      displayName: "parentTradeItem",
+      pluralDisplayName: "parentTradeItem",
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objProcessStep,
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkInvolvesProcessStep = defineLink({
+  apiName: "involvesProcessStep",
+  one: {
+    object: objTradeItem,
     metadata: {
       apiName: "processSteps",
       displayName: "processSteps",
@@ -267,22 +319,22 @@ export const linkHasProcessStep = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkHasLogisticsLeg = defineLink({
-  apiName: "hasLogisticsLeg",
-  one: {
-    object: objTradeItem,
+  toMany: {
+    object: objProcessStep,
     metadata: {
-      apiName: "tradeItemViaHasLogisticsLeg",
-      displayName: "tradeItemViaHasLogisticsLeg",
-      pluralDisplayName: "tradeItemViaHasLogisticsLeg",
+      apiName: "relatedTradeItems",
+      displayName: "relatedTradeItems",
+      pluralDisplayName: "relatedTradeItems",
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objLogisticsLeg,
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkTraversesLogisticsLeg = defineLink({
+  apiName: "traversesLogisticsLeg",
+  one: {
+    object: objTradeItem,
     metadata: {
       apiName: "logisticsLegs",
       displayName: "logisticsLegs",
@@ -290,22 +342,22 @@ export const linkHasLogisticsLeg = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkOwnedBy = defineLink({
-  apiName: "ownedBy",
-  one: {
-    object: objTradeItem,
+  toMany: {
+    object: objLogisticsLeg,
     metadata: {
-      apiName: "tradeItemViaOwnedBy",
-      displayName: "tradeItemViaOwnedBy",
-      pluralDisplayName: "tradeItemViaOwnedBy",
+      apiName: "relatedTradeItems",
+      displayName: "relatedTradeItems",
+      pluralDisplayName: "relatedTradeItems",
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objOwnershipEdge,
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkOwnedByOwnershipEdge = defineLink({
+  apiName: "ownedByOwnershipEdge",
+  one: {
+    object: objTradeItem,
     metadata: {
       apiName: "ownershipEdges",
       displayName: "ownershipEdges",
@@ -313,22 +365,22 @@ export const linkOwnedBy = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkAssessedBy = defineLink({
-  apiName: "assessedBy",
-  one: {
-    object: objTradeItem,
+  toMany: {
+    object: objOwnershipEdge,
     metadata: {
-      apiName: "tradeItemViaAssessedBy",
-      displayName: "tradeItemViaAssessedBy",
-      pluralDisplayName: "tradeItemViaAssessedBy",
+      apiName: "relatedTradeItems",
+      displayName: "relatedTradeItems",
+      pluralDisplayName: "relatedTradeItems",
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objResilienceReport,
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkAssessedByResilienceReport = defineLink({
+  apiName: "assessedByResilienceReport",
+  one: {
+    object: objTradeItem,
     metadata: {
       apiName: "resilienceReports",
       displayName: "resilienceReports",
@@ -336,20 +388,75 @@ export const linkAssessedBy = defineLink({
       visibility: "NORMAL",
     },
   },
+  toMany: {
+    object: objResilienceReport,
+    metadata: {
+      apiName: "assessedTradeItem",
+      displayName: "assessedTradeItem",
+      pluralDisplayName: "assessedTradeItem",
+      visibility: "NORMAL",
+    },
+  },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "uchiwakeBomGraphToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "uchiwakeBomGraphGovernedRecords",
+      displayName: "uchiwakeBomGraphGovernedRecords",
+      pluralDisplayName: "uchiwakeBomGraphGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTradeItem,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "uchiwakeBomGraphToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "uchiwakeBomGraphDomainItems",
+      displayName: "uchiwakeBomGraphDomainItems",
+      pluralDisplayName: "uchiwakeBomGraphDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTradeItem,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterProduct = defineCreateObjectAction({
   objectType: objTradeItem,
   apiName: "register-product",
   displayName: "Register Product",
-  description: "Registers a new trade item into the GTIN knowledge graph, validating the GTIN format and linking it to its brand-owning subsidiary.",
+  description: "Registers a new trade item into the GTIN knowledge graph with validated GS1 GTIN and brand metadata.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     gtin: reqStr(),
     productName: reqStr(),
-    brandOwnerSubsidiaryDid: reqStr(),
+    brandOwner: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,13 +469,13 @@ export const actionRegisterBomEdge = defineCreateObjectAction({
   objectType: objBomComponent,
   apiName: "register-bom-edge",
   displayName: "Register BOM Edge",
-  description: "Registers a bill-of-materials edge connecting a trade item to a component or raw material, specifying quantity and substitutability.",
+  description: "Creates a bill-of-materials edge linking a component to its parent trade item with quantity and origin metadata.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     componentName: reqStr(),
-    componentLevel: reqStr(),
-    quantityPerUnit: reqDbl(),
+    quantity: reqDbl(),
+    unitOfMeasure: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -380,33 +487,14 @@ export const actionRegisterBomEdge = defineCreateObjectAction({
 export const actionRegisterOwnership = defineCreateObjectAction({
   objectType: objOwnershipEdge,
   apiName: "register-ownership",
-  displayName: "Register Ownership Edge",
-  description: "Registers a GLEIF Level-2 ownership edge linking a subsidiary to its parent organization with ownership percentage.",
+  displayName: "Register Ownership",
+  description: "Registers a GLEIF Level-2 ownership edge connecting a subsidiary to its ultimate parent entity.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    subsidiaryOrgDid: reqStr(),
-    parentOrgDid: reqStr(),
+    subsidiaryName: reqStr(),
+    parentName: reqStr(),
     ownershipPercent: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionPublishResilienceReport = defineCreateObjectAction({
-  objectType: objResilienceReport,
-  apiName: "publish-resilience-report",
-  displayName: "Publish Resilience Report",
-  description: "Publishes a resilience report for a trade item, computing risk and transparency scores from BOM, logistics, and ownership data.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    reportTitle: reqStr(),
-    riskScore: reqDbl(),
-    transparencyScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +507,32 @@ export const actionCrosscheckSupplyChain = defineCreateObjectAction({
   objectType: objTradeItem,
   apiName: "crosscheck-supply-chain",
   displayName: "Crosscheck Supply Chain",
-  description: "Runs a crosscheck validation across a trade item's BOM components, process steps, and logistics legs to detect inconsistencies or gaps.",
+  description: "Runs a cross-check validation across BOM components, process steps, and logistics legs for a trade item.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     gtin: reqStr(),
     productName: reqStr(),
-    brandOwnerSubsidiaryDid: reqStr(),
+    brandOwner: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPublishResilienceReport = defineCreateObjectAction({
+  objectType: objResilienceReport,
+  apiName: "publish-resilience-report",
+  displayName: "Publish Resilience Report",
+  description: "Publishes a resilience report to the registry after passing validation digest verification.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    reportTitle: reqStr(),
+    riskScore: reqDbl(),
+    isPublished: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -2,7 +2,7 @@
   "actionTypes": {
     "crosscheck-supply-chain": {
       "apiName": "crosscheck-supply-chain",
-      "description": "Runs a crosscheck validation across a trade item's BOM components, process steps, and logistics legs to detect inconsistencies or gaps.",
+      "description": "Runs a cross-check validation across BOM components, process steps, and logistics legs for a trade item.",
       "displayName": "Crosscheck Supply Chain",
       "operations": [
         {
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
-        "brandOwnerSubsidiaryDid": {
+        "brandOwner": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BrandOwnerSubsidiaryDid",
+          "displayName": "BrandOwner",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,21 +127,30 @@
           "required": true,
           "typeClasses": []
         },
-        "isResilient": {
+        "isDiscontinued": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsResilient",
+          "displayName": "IsDiscontinued",
           "required": false,
           "typeClasses": []
         },
-        "lastResilienceReportAt": {
+        "lastVerifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastResilienceReportAt",
+          "displayName": "LastVerifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -143,6 +161,15 @@
           "description": "",
           "displayName": "ProductName",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +196,7 @@
     },
     "publish-resilience-report": {
       "apiName": "publish-resilience-report",
-      "description": "Publishes a resilience report for a trade item, computing risk and transparency scores from BOM, logistics, and ownership data.",
+      "description": "Publishes a resilience report to the registry after passing validation digest verification.",
       "displayName": "Publish Resilience Report",
       "operations": [
         {
@@ -178,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -273,6 +309,15 @@
           },
           "description": "",
           "displayName": "IsPublished",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -294,21 +339,21 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "riskScore": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "RiskScore",
-          "required": true,
-          "typeClasses": []
-        },
-        "transparencyScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "TransparencyScore",
           "required": true,
           "typeClasses": []
         },
@@ -336,7 +381,7 @@
     },
     "register-bom-edge": {
       "apiName": "register-bom-edge",
-      "description": "Registers a bill-of-materials edge connecting a trade item to a component or raw material, specifying quantity and substitutability.",
+      "description": "Creates a bill-of-materials edge linking a component to its parent trade item with quantity and origin metadata.",
       "displayName": "Register BOM Edge",
       "operations": [
         {
@@ -345,13 +390,13 @@
         }
       ],
       "parameters": {
-        "componentLevel": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ComponentLevel",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "componentName": {
@@ -452,31 +497,58 @@
             }
           }
         },
-        "isSubstitutable": {
+        "isCritical": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsSubstitutable",
+          "displayName": "IsCritical",
           "required": false,
           "typeClasses": []
         },
-        "quantityPerUnit": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "QuantityPerUnit",
-          "required": true,
-          "typeClasses": []
-        },
-        "supplierOrgDid": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SupplierOrgDid",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "quantity": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Quantity",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceCountry": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceCountry",
+          "required": false,
+          "typeClasses": []
+        },
+        "unitOfMeasure": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "UnitOfMeasure",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,8 +575,8 @@
     },
     "register-ownership": {
       "apiName": "register-ownership",
-      "description": "Registers a GLEIF Level-2 ownership edge linking a subsidiary to its parent organization with ownership percentage.",
-      "displayName": "Register Ownership Edge",
+      "description": "Registers a GLEIF Level-2 ownership edge connecting a subsidiary to its ultimate parent entity.",
+      "displayName": "Register Ownership",
       "operations": [
         {
           "objectTypeApiName": "OwnershipEdge",
@@ -512,6 +584,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -566,6 +647,15 @@
             }
           }
         },
+        "gleifLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "GleifLevel",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -601,12 +691,12 @@
             }
           }
         },
-        "isUltimateParent": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsUltimateParent",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -619,12 +709,12 @@
           "required": true,
           "typeClasses": []
         },
-        "parentOrgDid": {
+        "parentName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ParentOrgDid",
+          "displayName": "ParentName",
           "required": true,
           "typeClasses": []
         },
@@ -637,12 +727,21 @@
           "required": false,
           "typeClasses": []
         },
-        "subsidiaryOrgDid": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubsidiaryOrgDid",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "subsidiaryName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SubsidiaryName",
           "required": true,
           "typeClasses": []
         },
@@ -670,7 +769,7 @@
     },
     "register-product": {
       "apiName": "register-product",
-      "description": "Registers a new trade item into the GTIN knowledge graph, validating the GTIN format and linking it to its brand-owning subsidiary.",
+      "description": "Registers a new trade item into the GTIN knowledge graph with validated GS1 GTIN and brand metadata.",
       "displayName": "Register Product",
       "operations": [
         {
@@ -679,13 +778,22 @@
         }
       ],
       "parameters": {
-        "brandOwnerSubsidiaryDid": {
+        "brandOwner": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BrandOwnerSubsidiaryDid",
+          "displayName": "BrandOwner",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -786,21 +894,30 @@
           "required": true,
           "typeClasses": []
         },
-        "isResilient": {
+        "isDiscontinued": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsResilient",
+          "displayName": "IsDiscontinued",
           "required": false,
           "typeClasses": []
         },
-        "lastResilienceReportAt": {
+        "lastVerifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastResilienceReportAt",
+          "displayName": "LastVerifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -811,6 +928,15 @@
           "description": "",
           "displayName": "ProductName",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -838,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-uchiwake under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BomComponent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,9 +1075,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "bomComponents",
+          "apiName": "parentTradeItem",
           "cardinality": "ONE",
-          "displayName": "bomComponents",
+          "displayName": "parentTradeItem",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.TradeItem.has-bom-component.BomComponent",
           "objectTypeApiName": "TradeItem",
@@ -970,8 +1088,8 @@
         "aliases": [],
         "apiName": "BomComponent",
         "datasources": [],
-        "description": "A component in the bill of materials, representing either a sub-part or a raw material input for a trade item.",
-        "displayName": "BOM Component (Part or Raw Material)",
+        "description": "A bill-of-materials component decomposed from a trade item (product → part → raw material).",
+        "displayName": "BOM Component",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -980,12 +1098,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "componentLevel": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComponentLevel",
-            "rid": "ri.BomComponent.componentLevel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BomComponent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1064,36 +1182,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSubstitutable": {
+          "isCritical": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSubstitutable",
-            "rid": "ri.BomComponent.isSubstitutable",
+            "displayName": "IsCritical",
+            "rid": "ri.BomComponent.isCritical",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "quantityPerUnit": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "QuantityPerUnit",
-            "rid": "ri.BomComponent.quantityPerUnit",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "supplierOrgDid": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SupplierOrgDid",
-            "rid": "ri.BomComponent.supplierOrgDid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BomComponent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "quantity": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Quantity",
+            "rid": "ri.BomComponent.quantity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BomComponent.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceCountry": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceCountry",
+            "rid": "ri.BomComponent.sourceCountry",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unitOfMeasure": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "UnitOfMeasure",
+            "rid": "ri.BomComponent.unitOfMeasure",
             "status": {
               "type": "active"
             },
@@ -1134,7 +1288,7 @@
     "LogisticsLeg": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1143,11 +1297,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "logisticsLegs",
+          "apiName": "relatedTradeItems",
           "cardinality": "ONE",
-          "displayName": "logisticsLegs",
+          "displayName": "relatedTradeItems",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TradeItem.has-logistics-leg.LogisticsLeg",
+          "linkTypeRid": "ri.TradeItem.traverses-logistics-leg.LogisticsLeg",
           "objectTypeApiName": "TradeItem",
           "status": "ACTIVE"
         }
@@ -1156,7 +1310,7 @@
         "aliases": [],
         "apiName": "LogisticsLeg",
         "datasources": [],
-        "description": "A logistics leg that moves a trade item or component between supply-chain nodes.",
+        "description": "A logistics leg that moves a trade item or component between facilities or warehouses.",
         "displayName": "Logistics Leg",
         "icon": {
           "color": "#2D72D2",
@@ -1166,6 +1320,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LogisticsLeg.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "carrierName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CarrierName",
+            "rid": "ri.LogisticsLeg.carrierName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1178,12 +1356,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "destinationOrgDid": {
+          "destinationFacility": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DestinationOrgDid",
-            "rid": "ri.LogisticsLeg.destinationOrgDid",
+            "displayName": "DestinationFacility",
+            "rid": "ri.LogisticsLeg.destinationFacility",
             "status": {
               "type": "active"
             },
@@ -1238,24 +1416,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastShippedAt": {
+          "isRefrigerated": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastShippedAt",
-            "rid": "ri.LogisticsLeg.lastShippedAt",
+            "displayName": "IsRefrigerated",
+            "rid": "ri.LogisticsLeg.isRefrigerated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "originOrgDid": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OriginOrgDid",
-            "rid": "ri.LogisticsLeg.originOrgDid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LogisticsLeg.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "originFacility": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OriginFacility",
+            "rid": "ri.LogisticsLeg.originFacility",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LogisticsLeg.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1268,18 +1470,6 @@
             },
             "displayName": "TransitDays",
             "rid": "ri.LogisticsLeg.transitDays",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "transportMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TransportMode",
-            "rid": "ri.LogisticsLeg.transportMode",
             "status": {
               "type": "active"
             },
@@ -1320,7 +1510,7 @@
     "OwnershipEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1329,11 +1519,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "ownershipEdges",
+          "apiName": "relatedTradeItems",
           "cardinality": "ONE",
-          "displayName": "ownershipEdges",
+          "displayName": "relatedTradeItems",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TradeItem.owned-by.OwnershipEdge",
+          "linkTypeRid": "ri.TradeItem.owned-by-ownership-edge.OwnershipEdge",
           "objectTypeApiName": "TradeItem",
           "status": "ACTIVE"
         }
@@ -1342,8 +1532,8 @@
         "aliases": [],
         "apiName": "OwnershipEdge",
         "datasources": [],
-        "description": "A GLEIF Level-2 ownership edge rolling a brand-owning subsidiary up to its ultimate parent company.",
-        "displayName": "Ownership Edge (Subsidiary Relationship)",
+        "description": "A GLEIF Level-2 ownership relationship edge rolling a brand-owning subsidiary to its ultimate parent.",
+        "displayName": "Ownership Edge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1352,6 +1542,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OwnershipEdge.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1400,6 +1602,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "gleifLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "GleifLevel",
+            "rid": "ri.OwnershipEdge.gleifLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1412,12 +1626,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isUltimateParent": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsUltimateParent",
-            "rid": "ri.OwnershipEdge.isUltimateParent",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OwnershipEdge.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1436,12 +1650,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parentOrgDid": {
+          "parentName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ParentOrgDid",
-            "rid": "ri.OwnershipEdge.parentOrgDid",
+            "displayName": "ParentName",
+            "rid": "ri.OwnershipEdge.parentName",
             "status": {
               "type": "active"
             },
@@ -1460,12 +1674,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subsidiaryOrgDid": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubsidiaryOrgDid",
-            "rid": "ri.OwnershipEdge.subsidiaryOrgDid",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OwnershipEdge.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "subsidiaryName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubsidiaryName",
+            "rid": "ri.OwnershipEdge.subsidiaryName",
             "status": {
               "type": "active"
             },
@@ -1506,7 +1732,7 @@
     "ProcessStep": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1515,11 +1741,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "processSteps",
+          "apiName": "relatedTradeItems",
           "cardinality": "ONE",
-          "displayName": "processSteps",
+          "displayName": "relatedTradeItems",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TradeItem.has-process-step.ProcessStep",
+          "linkTypeRid": "ri.TradeItem.involves-process-step.ProcessStep",
           "objectTypeApiName": "TradeItem",
           "status": "ACTIVE"
         }
@@ -1528,7 +1754,7 @@
         "aliases": [],
         "apiName": "ProcessStep",
         "datasources": [],
-        "description": "A manufacturing or processing step that transforms raw materials into parts or finished trade items.",
+        "description": "A manufacturing or assembly process step that transforms raw materials into trade items.",
         "displayName": "Process Step",
         "icon": {
           "color": "#2D72D2",
@@ -1538,6 +1764,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProcessStep.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1586,12 +1824,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "facilityOrgDid": {
+          "facilityLocation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FacilityOrgDid",
-            "rid": "ri.ProcessStep.facilityOrgDid",
+            "displayName": "FacilityLocation",
+            "rid": "ri.ProcessStep.facilityLocation",
             "status": {
               "type": "active"
             },
@@ -1622,12 +1860,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastExecutedAt": {
+          "lastAuditAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastExecutedAt",
-            "rid": "ri.ProcessStep.lastExecutedAt",
+            "displayName": "LastAuditAt",
+            "rid": "ri.ProcessStep.lastAuditAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProcessStep.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProcessStep.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1646,12 +1908,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stepSequence": {
+          "throughputRate": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "StepSequence",
-            "rid": "ri.ProcessStep.stepSequence",
+            "displayName": "ThroughputRate",
+            "rid": "ri.ProcessStep.throughputRate",
             "status": {
               "type": "active"
             },
@@ -1692,7 +1954,7 @@
     "ResilienceReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1701,11 +1963,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "resilienceReports",
+          "apiName": "assessedTradeItem",
           "cardinality": "ONE",
-          "displayName": "resilienceReports",
+          "displayName": "assessedTradeItem",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TradeItem.assessed-by.ResilienceReport",
+          "linkTypeRid": "ri.TradeItem.assessed-by-resilience-report.ResilienceReport",
           "objectTypeApiName": "TradeItem",
           "status": "ACTIVE"
         }
@@ -1714,7 +1976,7 @@
         "aliases": [],
         "apiName": "ResilienceReport",
         "datasources": [],
-        "description": "A published resilience report assessing supply-chain risk and corporate-power transparency for a trade item.",
+        "description": "A published resilience report assessing supply-chain continuity and risk posture for a trade item.",
         "displayName": "Resilience Report",
         "icon": {
           "color": "#2D72D2",
@@ -1724,6 +1986,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResilienceReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1796,6 +2070,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResilienceReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "publishedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1820,24 +2106,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "riskScore": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "RiskScore",
-            "rid": "ri.ResilienceReport.riskScore",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResilienceReport.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "transparencyScore": {
+          "riskScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "TransparencyScore",
-            "rid": "ri.ResilienceReport.transparencyScore",
+            "displayName": "RiskScore",
+            "rid": "ri.ResilienceReport.riskScore",
             "status": {
               "type": "active"
             },
@@ -1878,7 +2164,7 @@
     "TradeItem": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1887,43 +2173,61 @@
       },
       "linkTypes": [
         {
-          "apiName": "tradeItem",
+          "apiName": "bomComponents",
           "cardinality": "MANY",
-          "displayName": "tradeItem",
+          "displayName": "bomComponents",
           "linkTypeRid": "ri.TradeItem.has-bom-component.BomComponent",
           "objectTypeApiName": "BomComponent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "tradeItemViaHasProcessStep",
+          "apiName": "processSteps",
           "cardinality": "MANY",
-          "displayName": "tradeItemViaHasProcessStep",
-          "linkTypeRid": "ri.TradeItem.has-process-step.ProcessStep",
+          "displayName": "processSteps",
+          "linkTypeRid": "ri.TradeItem.involves-process-step.ProcessStep",
           "objectTypeApiName": "ProcessStep",
           "status": "ACTIVE"
         },
         {
-          "apiName": "tradeItemViaHasLogisticsLeg",
+          "apiName": "logisticsLegs",
           "cardinality": "MANY",
-          "displayName": "tradeItemViaHasLogisticsLeg",
-          "linkTypeRid": "ri.TradeItem.has-logistics-leg.LogisticsLeg",
+          "displayName": "logisticsLegs",
+          "linkTypeRid": "ri.TradeItem.traverses-logistics-leg.LogisticsLeg",
           "objectTypeApiName": "LogisticsLeg",
           "status": "ACTIVE"
         },
         {
-          "apiName": "tradeItemViaOwnedBy",
+          "apiName": "ownershipEdges",
           "cardinality": "MANY",
-          "displayName": "tradeItemViaOwnedBy",
-          "linkTypeRid": "ri.TradeItem.owned-by.OwnershipEdge",
+          "displayName": "ownershipEdges",
+          "linkTypeRid": "ri.TradeItem.owned-by-ownership-edge.OwnershipEdge",
           "objectTypeApiName": "OwnershipEdge",
           "status": "ACTIVE"
         },
         {
-          "apiName": "tradeItemViaAssessedBy",
+          "apiName": "resilienceReports",
           "cardinality": "MANY",
-          "displayName": "tradeItemViaAssessedBy",
-          "linkTypeRid": "ri.TradeItem.assessed-by.ResilienceReport",
+          "displayName": "resilienceReports",
+          "linkTypeRid": "ri.TradeItem.assessed-by-resilience-report.ResilienceReport",
           "objectTypeApiName": "ResilienceReport",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.uchiwake-bom-graph-to-repository-anchor.TradeItem",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.uchiwake-bom-graph-to-canonical-parent.TradeItem",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1931,8 +2235,8 @@
         "aliases": [],
         "apiName": "TradeItem",
         "datasources": [],
-        "description": "A trade item keyed on its GS1 GTIN, representing the product-level entity beneath kabuto's company-to-company supply edges.",
-        "displayName": "Trade Item (GTIN)",
+        "description": "A GS1-identified trade item (GTIN-keyed) representing a sellable product unit in the supply chain.",
+        "displayName": "Trade Item",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1941,12 +2245,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "brandOwnerSubsidiaryDid": {
+          "brandOwner": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BrandOwnerSubsidiaryDid",
-            "rid": "ri.TradeItem.brandOwnerSubsidiaryDid",
+            "displayName": "BrandOwner",
+            "rid": "ri.TradeItem.brandOwner",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TradeItem.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2025,24 +2341,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isResilient": {
+          "isDiscontinued": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsResilient",
-            "rid": "ri.TradeItem.isResilient",
+            "displayName": "IsDiscontinued",
+            "rid": "ri.TradeItem.isDiscontinued",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastResilienceReportAt": {
+          "lastVerifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastResilienceReportAt",
-            "rid": "ri.TradeItem.lastResilienceReportAt",
+            "displayName": "LastVerifiedAt",
+            "rid": "ri.TradeItem.lastVerifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TradeItem.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2055,6 +2383,18 @@
             },
             "displayName": "ProductName",
             "rid": "ri.TradeItem.productName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TradeItem.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2431,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "uchiwakeBomGraphGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "uchiwakeBomGraphGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.uchiwake-bom-graph-to-repository-anchor.TradeItem",
+          "objectTypeApiName": "TradeItem",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "uchiwakeBomGraphDomainItems",
+          "cardinality": "MANY",
+          "displayName": "uchiwakeBomGraphDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.uchiwake-bom-graph-to-canonical-parent.TradeItem",
+          "objectTypeApiName": "TradeItem",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiUchiwake",
-    "description": "Ontology for the product-level bill-of-materials knowledge graph that decomposes trade items by GTIN into parts, raw materials, process steps, logistics legs, and ownership edges beneath the kabuto co",
+    "description": "Tier-B supply-chain ontology decomposing trade items into bill-of-materials, process steps, logistics legs, and ownership edges keyed on GS1 GTIN.",
     "displayName": "Uchiwake Product BOM Knowledge Graph",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-uchiwake-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

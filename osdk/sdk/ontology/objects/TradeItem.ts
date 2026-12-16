@@ -6,6 +6,8 @@ import type { ProcessStep } from './ProcessStep.js';
 import type { LogisticsLeg } from './LogisticsLeg.js';
 import type { OwnershipEdge } from './OwnershipEdge.js';
 import type { ResilienceReport } from './ResilienceReport.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,34 +23,45 @@ import type {
 
 export namespace TradeItem {
   export type PropertyKeys =
-    | 'brandOwnerSubsidiaryDid'
+    | 'brandOwner'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'gtin'
-    | 'isResilient'
-    | 'lastResilienceReportAt'
+    | 'isDiscontinued'
+    | 'lastVerifiedAt'
+    | 'ontologyVerificationState'
     | 'productName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly tradeItem: BomComponent.ObjectSet;
-    readonly tradeItemViaAssessedBy: ResilienceReport.ObjectSet;
-    readonly tradeItemViaHasLogisticsLeg: LogisticsLeg.ObjectSet;
-    readonly tradeItemViaHasProcessStep: ProcessStep.ObjectSet;
-    readonly tradeItemViaOwnedBy: OwnershipEdge.ObjectSet;
+    readonly bomComponents: BomComponent.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly logisticsLegs: LogisticsLeg.ObjectSet;
+    readonly ownershipEdges: OwnershipEdge.ObjectSet;
+    readonly processSteps: ProcessStep.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly resilienceReports: ResilienceReport.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BrandOwnerSubsidiaryDid'
+     *   display name: 'BrandOwner'
      */
-    readonly brandOwnerSubsidiaryDid: $PropType['string'] | undefined;
+    readonly brandOwner: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,21 +101,33 @@ export namespace TradeItem {
     /**
      *   property status: active
      *
-     *   display name: 'IsResilient'
+     *   display name: 'IsDiscontinued'
      */
-    readonly isResilient: $PropType['boolean'] | undefined;
+    readonly isDiscontinued: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastResilienceReportAt'
+     *   display name: 'LastVerifiedAt'
      */
-    readonly lastResilienceReportAt: $PropType['timestamp'] | undefined;
+    readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProductName'
      */
     readonly productName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -145,8 +170,8 @@ export interface TradeItem extends $ObjectTypeDefinition {
     strictProps: TradeItem.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TradeItem';
-    description: "A trade item keyed on its GS1 GTIN, representing the product-level entity beneath kabuto's company-to-company supply edges.";
-    displayName: 'Trade Item (GTIN)';
+    description: 'A GS1-identified trade item (GTIN-keyed) representing a sellable product unit in the supply chain.';
+    displayName: 'Trade Item';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -154,17 +179,19 @@ export interface TradeItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tradeItem: $ObjectMetadata.Link<BomComponent, true>;
-      tradeItemViaAssessedBy: $ObjectMetadata.Link<ResilienceReport, true>;
-      tradeItemViaHasLogisticsLeg: $ObjectMetadata.Link<LogisticsLeg, true>;
-      tradeItemViaHasProcessStep: $ObjectMetadata.Link<ProcessStep, true>;
-      tradeItemViaOwnedBy: $ObjectMetadata.Link<OwnershipEdge, true>;
+      bomComponents: $ObjectMetadata.Link<BomComponent, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      logisticsLegs: $ObjectMetadata.Link<LogisticsLeg, true>;
+      ownershipEdges: $ObjectMetadata.Link<OwnershipEdge, true>;
+      processSteps: $ObjectMetadata.Link<ProcessStep, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      resilienceReports: $ObjectMetadata.Link<ResilienceReport, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -173,9 +200,15 @@ export interface TradeItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BrandOwnerSubsidiaryDid'
+       *   display name: 'BrandOwner'
        */
-      brandOwnerSubsidiaryDid: $PropertyDef<'string', 'nullable', 'single'>;
+      brandOwner: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,21 +248,33 @@ export interface TradeItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResilient'
+       *   display name: 'IsDiscontinued'
        */
-      isResilient: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDiscontinued: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastResilienceReportAt'
+       *   display name: 'LastVerifiedAt'
        */
-      lastResilienceReportAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProductName'
        */
       productName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishResilienceReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,8 +50,14 @@ export namespace publishResilienceReport {
     isPublished: {
       displayName: 'IsPublished';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     publishedAt: {
       displayName: 'PublishedAt';
@@ -59,14 +71,14 @@ export namespace publishResilienceReport {
       nullable: false;
       type: 'string';
     };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     riskScore: {
       displayName: 'RiskScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    transparencyScore: {
-      displayName: 'TransparencyScore';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -86,9 +98,11 @@ export namespace publishResilienceReport {
   };
 
   /**
-   * Publishes a resilience report for a trade item, computing risk and transparency scores from BOM, logistics, and ownership data.
+   * Publishes a resilience report to the registry after passing validation digest verification.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +113,17 @@ export namespace publishResilienceReport {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly reportTitle: ActionParam.PrimitiveType<'string'>;
 
-    readonly riskScore: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly transparencyScore: ActionParam.PrimitiveType<'double'>;
+    readonly riskScore: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace publishResilienceReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publishes a resilience report for a trade item, computing risk and transparency scores from BOM, logistics, and ownership data.
+     * Publishes a resilience report to the registry after passing validation digest verification.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishResilienceReport.Params,
@@ -132,29 +148,31 @@ export namespace publishResilienceReport {
 }
 
 /**
- * Publishes a resilience report for a trade item, computing risk and transparency scores from BOM, logistics, and ownership data.
+ * Publishes a resilience report to the registry after passing validation digest verification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"boolean">} isPublished
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
  * @param {ActionParam.PrimitiveType<"string">} reportTitle
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} riskScore
- * @param {ActionParam.PrimitiveType<"double">} transparencyScore
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishResilienceReport extends ActionDefinition<publishResilienceReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishResilienceReport';
-    description: 'Publishes a resilience report for a trade item, computing risk and transparency scores from BOM, logistics, and ownership data.';
+    description: 'Publishes a resilience report to the registry after passing validation digest verification.';
     displayName: 'Publish Resilience Report';
     modifiedEntities: {
       ResilienceReport: {
